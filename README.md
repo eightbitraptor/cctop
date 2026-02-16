@@ -40,6 +40,37 @@ brew install --cask cctop
 
 Or [download the latest release](https://github.com/st0012/cctop/releases/latest) — the app is signed and notarized by Apple.
 
+**Nix**
+
+cctop provides a Nix flake with a package and a Home Manager module.
+
+Add the input to your `flake.nix`:
+
+```nix
+inputs.cctop.url = "github:st0012/cctop";
+```
+
+**Home Manager module:**
+
+```nix
+# flake.nix — pass the input to your HM config
+home-manager.users.<you>.imports = [ inputs.cctop.homeManagerModules.default ];
+```
+
+```nix
+# home.nix
+programs.cctop = {
+  enable = true;
+
+  # Declaratively install the Claude Code plugin.
+  # Remove any existing plugin installed via `claude plugin install` first.
+  enableClaudeCodePlugin = true;
+};
+```
+
+This symlinks the app to `~/Applications/cctop.app` and optionally manages the Claude Code plugin files in `~/.claude/plugins/cache/cctop/`.
+
+
 ### Step 2: Connect your tools
 
 Follow the app's instructions to install Claude Code and/or opencode plugin.
